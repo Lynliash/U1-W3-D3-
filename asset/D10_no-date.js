@@ -464,7 +464,15 @@ changeLinksBackgrounColor();
 /* ESERCIZIO 24
   Scrivi una funzione per aggiungere un nuovo elemento alla lista non ordinata con id "myList".
 */
-
+const ulAddFiveLi = function (basetext) {
+  const allUl = document.getElementById("myList");
+  for (let i = 0; i < 5; i++) {
+    const newLiElements = document.createElement("li");
+    newLiElements.innerText = basetext[i];
+    allUl.appendChild(newLiElements);
+  }
+};
+ulAddFiveLi(["Cesare", "Luigi", "Mattia", "Pomodoro", "Mozzarella"]);
 /* ESERCIZIO 25
   Scrivi una funzione per svuotare la lista non ordinata con id "myList".
 */
@@ -472,6 +480,14 @@ changeLinksBackgrounColor();
 /* ESERCIZIO 26
   Scrivi una funzione per aggiungere ad ogni tag <tr> la classe CSS "test"
 */
+
+const trClass = function () {
+  const allTr = document.querySelectorAll("tr");
+  for (let i = 0; i < allTr.length; i++) {
+    allTr[i].classList.add("test");
+  }
+};
+trClass();
 
 // [EXTRA] JS Avanzato
 
