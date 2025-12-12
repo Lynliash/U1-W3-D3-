@@ -391,32 +391,75 @@ console.log(sumAllTheYears());
   Scrivi una funzione chiamata "searchByTitle" che riceve una stringa come parametro e ritorna i film nell'array "movies" fornito che la contengono nel titolo.
 */
 
+const searchByTitle = function (arr, keyword) {
+  const movieTitles = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i].Title.toLowerCase().includes(keyword.toLowerCase())) {
+      movieTitles.push(arr[i]);
+    }
+  }
+  return movieTitles;
+};
+
+console.log(searchByTitle(movies, "avengers"));
+
 /* ESERCIZIO 18
   Scrivi una funzione chiamata "searchAndDivide" che riceve una stringa come parametro e ritorna un oggetto contenente due array: "match" e "unmatch".
   "match" deve includere tutti i film dell'array "movies" fornito che contengono la stringa fornita all'interno del proprio titolo, mentre "unmatch" deve includere tutti i rimanenti.
 */
 
+const searchAndDivide = function (stringaParam) {};
+
 /* ESERCIZIO 19
   Scrivi una funzione chiamata "removeIndex" che riceve un numero come parametro e ritorna l'array "movies" fornito privo dell'elemento nella posizione ricevuta come parametro.
 */
+
+const removeIndex = function (numb) {
+  const newMovieArray = [...movies];
+  newMovieArray.splice(numb, 1);
+  return newMovieArray;
+};
+console.log(removeIndex(13));
 
 // DOM (nota: gli elementi che selezionerai non si trovano realmente nella pagina)
 
 /* ESERCIZIO 20
   Scrivi una funzione per selezionare l'elemento dotato di id "container" all'interno della pagina.
 */
+const selettore = function () {
+  return document.getElementById("container");
+};
 
 /* ESERCIZIO 21
   Scrivi una funzione per selezionare ogni tag <td> all'interno della pagina.
 */
+const selettoreTd = function () {
+  return document.querySelectorAll("td");
+};
 
 /* ESERCIZIO 22
   Scrivi una funzione che, tramite un ciclo, stampa in console il testo contenuto in ogni tag <td> all'interno della pagina.
 */
 
+const printAllTds = function () {
+  const allTheTds = document.querySelectorAll("td");
+  for (let i = 0; i < allTheTds.length; i++) {
+    console.log(allTheTds[i].textContent); // devo sempre ciclare quando prendo tutti i tag
+  }
+};
+printAllTds();
+
 /* ESERCIZIO 23
   Scrivi una funzione per aggiungere un background di colore rosso a ogni link all'interno della pagina.
 */
+
+const changeLinksBackgrounColor = function () {
+  const allTheLinks = document.querySelectorAll("a");
+  for (let i = 0; i < allTheLinks.length; i++) {
+    allTheLinks[i].style.background = "red";
+  }
+};
+changeLinksBackgrounColor();
 
 /* ESERCIZIO 24
   Scrivi una funzione per aggiungere un nuovo elemento alla lista non ordinata con id "myList".
